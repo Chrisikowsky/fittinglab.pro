@@ -11,9 +11,10 @@ import { useCart } from "@/context/CartContext";
 import { useAccount } from "@/context/AccountContext";
 
 const navLinks = [
-    { name: "Produkte", href: "/" },
-    { name: "Hören im Abo", href: "#hoeren-im-abo" },
+    { name: "Performance Marketing", href: "#performance-marketing" },
     { name: "Soundgrid Pro", href: "#soundgrid-pro" },
+    { name: "Hören im Abo", href: "#hoeren-im-abo" },
+    { name: "Tools", href: "#tools-hardware" },
     { name: "Über uns", href: "#about" },
     { name: "Kontakt", href: "#contact" },
 ];
@@ -61,7 +62,7 @@ export function Navbar() {
                     {/* Logo - White version */}
                     <Link href="/" className="relative z-50 flex items-center gap-2">
                         <Image
-                            src="/logo.svg"
+                            src="/logo_fittinglab.svg"
                             alt="FittingLab Logo"
                             width={160}
                             height={45}
