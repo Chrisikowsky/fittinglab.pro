@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# fittinglab — Ideenschmiede für Hörakustik
 
-## Getting Started
+Schlanke, statisch vorgerenderte Venture- & Projekt-Landingpage für **fittinglab** (Christoph Schulte) im reduzierten hellen Studio-Design.
 
-First, run the development server:
+👉 **Ausführlicher Projekt-Kontext, Design-Regeln & Pflege-Anleitung:**  
+Siehe **[PROJEKT_DOKUMENTATION.md](./PROJEKT_DOKUMENTATION.md)** (ideal als Kontext-Einstieg für spätere Weiterentwicklungen).
+
+## Schnellstart
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Öffne anschließend `http://localhost:3000` im Browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Wichtigste Dateien
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `PROJEKT_DOKUMENTATION.md` — Gesamter Architektur-, Design- und Aufgaben-Kontext
+- `src/data/projects.ts` — Zentrale Inhalte, Unterseiten-Daten & externe Links aller Projekte
+- `src/components/HomeShowcase.tsx` — Aufbau der Startseite
+- `src/components/InteractivePreviews.tsx` — Interaktive Live-Vorschauen der Projekte
+- `src/app/projekte/[slug]/page.tsx` — Eigenständige Projekt-Unterseiten

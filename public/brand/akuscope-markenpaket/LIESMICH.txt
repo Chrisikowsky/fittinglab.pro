@@ -1,0 +1,80 @@
+akuscope – Markenpaket, Version 1.0 (November 2026)
+===================================================
+
+Alle Regeln mit Beispielen stehen in akuscope-markenrichtlinien.pdf.
+
+IDEE
+- Fünf Spalten wie in den Auswertungen, jede Spalte eine Farbe, der Punkt oben rechts ist das Ergebnis.
+- Der Schriftzug ist immer schwarz oder weiß. Farbe gibt es nur im Zeichen.
+  So passt akuscope neben jedes Kunden-CI.
+
+LOGO (Ordner logo)
+- akuscope-logo ................ Standard für helle Flächen (Weiß, Hellgrau)
+- akuscope-logo-dunkel ......... für Schwarz und dunkle Flächen
+- akuscope-logo-schwarz ........ einfarbig schwarz, für helle Kundenfarben, Fax, Stempel
+- akuscope-logo-weiss .......... einfarbig weiß, für dunkle Kundenfarben und Fotos
+- akuscope-logo-hoch (-dunkel) . Hochformat, Zeichen über dem Schriftzug
+- akuscope-logo-kompakt (-dunkel) für kleine Größen unter 30 mm oder 120 px Breite
+- PNG jeweils 2000 px (Druck, Präsentationen) und 600 px (Web, E-Mail-Signatur)
+- SVG ist die Masterdatei. Alle Formen sind Flächen, keine Konturen.
+
+SYMBOL (Ordner symbol)
+- akuscope-symbol .............. Zeichen allein, farbig
+- akuscope-symbol-schwarz/-weiss einfarbig
+- akuscope-symbol-kompakt ...... sechs Felder, für kleine Größen
+- PNG jeweils 1024 px
+
+ICON (Ordner icon)
+- icon-rund.svg ................ App-Icon mit abgerundeten Ecken, schwarze Fläche (Standard)
+- icon-rund-hell.svg ........... helle Fassung, wenn die Umgebung schwarz ist
+- icon-quadrat.svg ............. randlos, für Plattformen, die selbst abrunden
+- icon-rund-64 bis 1024px ...... PNG mit transparenten Ecken
+- app-store-1024px.png ......... Apple App Store: randlos, ohne Transparenz
+
+WEBSITE (Ordner web)
+- favicon.ico .................. 16, 32 und 48 px, kompakte Fassung auf ganze Pixel gesetzt
+- favicon.svg .................. für moderne Browser
+- favicon-16/32/48px.png ....... dieselben Größen einzeln
+- apple-touch-icon.png ......... 180 px, iPhone und iPad
+- icon-192.png, icon-512.png ... für das Web-Manifest
+- icon-maskable-512.png ........ für Android, wenn das System die Form zuschneidet
+- site.webmanifest ............. fertig ausgefüllt
+
+  In den <head> der Website:
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+ANDROID-APP (Ordner android)
+- android-vordergrund, android-hintergrund als SVG und PNG (432 px = 108 dp in xxxhdpi)
+- android-monochrom: einfarbige Ebene für Themen-Icons ab Android 13
+- In Android Studio unter Image Asset als Adaptive Icon anlegen.
+  Das Zeichen liegt innerhalb der Schutzzone von 66 dp.
+
+FARBEN (Ordner farben)
+- akuscope-farben.css .......... CSS-Variablen
+- akuscope-farben.json ......... für Entwicklung
+- akuscope-farben.ase .......... Farbfelder für Adobe (Illustrator, InDesign, Photoshop)
+
+  Violett ..... #6B55DF   Spalte 1
+  Blau ........ #008BDA   Spalte 2
+  Cyan ........ #009EC0   Spalte 3
+  Grün ........ #0EB16A   Spalte 4
+  Orange ...... #EB7000   Spalte 5
+  Rot ......... #ED413B   Punkt
+  Schwarz ..... #000000   Schriftzug, Flächen
+  Weiß ........ #FFFFFF   Schriftzug, Flächen
+
+  Für den Druck die RGB-Werte mit dem Farbprofil der Druckerei umrechnen lassen (z. B. PSO Coated v3).
+
+SCHRIFT
+- Wortmarke: aus Inter Display SemiBold gezeichnet und optisch ausgeglichen. Nie nachsetzen.
+- Hausschrift: Inter, für große Überschriften Inter Display. Kostenlos (SIL Open Font License),
+  rsms.me/inter oder Google Fonts.
+
+REGELN IN KURZ
+- Schutzraum: rund um das Logo mindestens zwei Blöcke frei (Block = Breite eines Feldes).
+- Mindestgröße: Logo 30 mm / 120 px Breite, Kompakt 16 mm / 64 px, Zeichen 6 mm / 24 px Höhe.
+- Farbiges Zeichen nur auf Weiß, Hellgrau oder Schwarz. Auf Kundenfarben und Fotos einfarbig.
+- Farben nicht neu anordnen, nicht verzerren, nicht drehen, keine Schatten oder Effekte.

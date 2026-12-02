@@ -1,0 +1,74 @@
+{
+  "symbol": [
+    {
+      "name": "Violett",
+      "hex": "#6b55df",
+      "rgb": [
+        107,
+        85,
+        223
+      ],
+      "spalte": 1
+    },
+    {
+      "name": "Blau",
+      "hex": "#008bda",
+      "rgb": [
+        0,
+        139,
+        218
+      ],
+      "spalte": 2
+    },
+    {
+      "name": "Cyan",
+      "hex": "#009ec0",
+      "rgb": [
+        0,
+        158,
+        192
+      ],
+      "spalte": 3
+    },
+    {
+      "name": "Grün",
+      "hex": "#0eb16a",
+      "rgb": [
+        14,
+        177,
+        106
+      ],
+      "spalte": 4
+    },
+    {
+      "name": "Orange",
+      "hex": "#eb7000",
+      "rgb": [
+        235,
+        112,
+        0
+      ],
+      "spalte": 5
+    },
+    {
+      "name": "Rot",
+      "hex": "#ed413b",
+      "rgb": [
+        237,
+        65,
+        59
+      ],
+      "spalte": "Punkt"
+    }
+  ],
+  "schrift": [
+    {
+      "name": "Schwarz",
+      "hex": "#000000"
+    },
+    {
+      "name": "Weiß",
+      "hex": "#ffffff"
+    }
+  ]
+}

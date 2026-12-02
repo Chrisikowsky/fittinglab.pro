@@ -1,0 +1,54 @@
+fittinglab – Logo H und Icon H8
+================================
+
+LOGO (Ordner logo)
+- fittinglab-logo.svg / .png ........ Standard für helle Flächen
+- fittinglab-logo-dunkel.svg / .png . für Navy und andere dunkle Flächen
+- fittinglab-logo-weiss.svg / .png .. einfarbig weiß, für Fotos und farbige Flächen
+- PNG jeweils 2000 px (Druckvorlagen, Präsentationen) und 600 px (Web, E-Mail-Signatur)
+- SVG ist die Masterdatei. Bogen und Buchstaben sind Flächen, keine Konturen:
+  Das Logo kann frei skaliert werden, ohne dass sich die Strichstärke verändert.
+
+ICON (Ordner icon)
+- icon-rund.svg ............. Icon mit abgerundeten Ecken, Master
+- icon-quadrat.svg .......... randlos, für Plattformen, die selbst abrunden
+- icon-rund-64 bis 1024px ... PNG mit transparenten Ecken
+- app-store-1024px.png ...... Apple App Store: randlos, ohne Transparenz
+
+WEBSITE (Ordner web)
+- favicon.ico ............... 16, 32 und 48 px, für kleine Größen extra kräftiger gezeichnet
+- favicon.svg ............... für moderne Browser
+- apple-touch-icon.png ...... 180 px, iPhone und iPad
+- icon-192.png, icon-512.png  für das Web-Manifest
+- icon-maskable-512.png ..... für Android, wenn das System die Form zuschneidet
+
+  In den <head> der Website:
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  Im site.webmanifest:
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "theme_color": "#253c59",
+  "background_color": "#ffffff"
+
+ANDROID-APP (Ordner android)
+- android-vordergrund und android-hintergrund als SVG und PNG (432 px = 108 dp in xxxhdpi)
+- Ebenen für das Adaptive Icon in Android Studio (Image Asset). Das Zeichen liegt
+  innerhalb der Schutzzone von 66 dp.
+
+FARBEN
+- Navy ......... #253c59   Schrift, Icon-Hintergrund (Start)
+- Blau ......... #3a6297   Bogen-Verlauf im Logo (Start), Icon-Hintergrund (Ende)
+- Teal ......... #329ebf   Bogen-Verlauf (Ende)
+- Hellblau ..... #6f9bd4   Bogen-Verlauf auf dunklem Grund (Start), damit der Bogen sichtbar bleibt
+
+AUFBAU
+- Logo: Original-Buchstaben, Abstände optisch ausgeglichen, Bogen 5,4 statt 5,9
+- Icon: Hintergrund Navy nach Blau (diagonal), äußerer Bogen Hellblau nach Teal,
+  innerer Bogen weiß. Beide Bögen haben die Öffnung des Logo-Bogens.

@@ -2,212 +2,181 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { ShoppingCart, Menu, X, User, ArrowUp } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Menu, X, ArrowUp } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
+import { LAB_PROJECTS } from "@/data/projects";
 import { cn } from "@/lib/utils";
-import { useCart } from "@/context/CartContext";
-import { useAccount } from "@/context/AccountContext";
 
-const navLinks = [
-    { name: "Performance Marketing", href: "#performance-marketing" },
-    { name: "Soundgrid Pro", href: "#soundgrid-pro" },
-    { name: "Hören im Abo", href: "#hoeren-im-abo" },
-    { name: "Tools", href: "#tools-hardware" },
-    { name: "Über uns", href: "#about" },
-    { name: "Kontakt", href: "#contact" },
+const NAV_ITEMS = [
+  { label: "Projekte", href: "/#projekte" },
+  { label: "akuscope", href: "/projekte/akuscope" },
+  { label: "Soundgrid Pro", href: "/projekte/soundgrid-pro" },
+  { label: "Über uns", href: "/#ueber-uns" },
 ];
 
 export function Navbar() {
-    const [isOpen, setIsOpen] = useState(false);
-    const [showScrollTop, setShowScrollTop] = useState(false);
-    const pathname = usePathname();
-    const { scrollY } = useScroll();
+  const [scrolled, setScrolled] = useState(false);
+  const [openOnPath, setOpenOnPath] = useState<string | null>(null);
+  const [showTop, setShowTop] = useState(false);
+  const pathname = usePathname();
+  const mobileOpen = openOnPath === pathname;
 
-    // The Navbar stays fixed until 200px, then slides up between 200px and 400px
-    const navbarY = useTransform(scrollY, [200, 400], [0, -120]);
-    // Also fade it slightly as it disappears
-    const navbarOpacity = useTransform(scrollY, [200, 400], [1, 0]);
-
-    // Handle scroll for the Top-Button
-    useEffect(() => {
-        const handleScroll = () => {
-            setShowScrollTop(window.scrollY > 400);
-        };
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-
-    // Close mobile menu on path change
-    useEffect(() => {
-        setIsOpen(false);
-    }, [pathname]);
-
-    const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      setShowTop(window.scrollY > 560);
     };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    const { cart } = useCart();
-    const { customer } = useAccount();
-    const itemCount = cart?.items?.reduce((acc: number, item: any) => acc + item.quantity, 0) || 0;
+  return (
+    <>
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+          scrolled ? "minimal-nav py-3.5" : "bg-transparent py-6"
+        )}
+      >
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6">
+          <Link href="/" className="flex items-center">
+            <BrandLogo variant="light" className="h-7 sm:h-8" />
+          </Link>
 
-    return (
-        <motion.nav
-            style={{ y: navbarY, opacity: navbarOpacity }}
-            className="absolute top-0 left-0 w-full z-50 py-4 bg-transparent"
-        >
-            <div className="container mx-auto px-6">
-                <div className="relative flex items-center justify-between px-2 py-2 transition-all duration-500">
-                    {/* Logo - White version */}
-                    <Link href="/" className="relative z-50 flex items-center gap-2">
-                        <Image
-                            src="/logo_fittinglab.svg"
-                            alt="FittingLab Logo"
-                            width={160}
-                            height={45}
-                            className="object-contain transition-transform origin-left"
-                            priority
-                        />
-                    </Link>
+          <nav className="hidden md:flex items-center gap-8">
+            {NAV_ITEMS.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={cn(
+                    "text-sm transition-colors",
+                    active
+                      ? "font-semibold text-[#253c59]"
+                      : "font-medium text-[#253c59]/65 hover:text-[#253c59]"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-                    {/* Desktop Nav - White/Cyan Selection */}
-                    <div className="hidden md:flex items-center gap-10">
-                        {navLinks.map((link) => {
-                            const isActive = pathname === link.href;
-                            return (
-                                <Link
-                                    key={link.name}
-                                    href={link.href}
-                                    className={cn(
-                                        "text-lg font-medium transition-all duration-300 hover:text-[#329ebf]",
-                                        isActive
-                                            ? "text-transparent bg-clip-text bg-gradient-to-r from-[#3a6297] to-[#329ebf] font-bold"
-                                            : "text-slate-900 hover:text-[#329ebf]"
-                                    )}
-                                >
-                                    {link.name}
-                                </Link>
-                            );
-                        })}
-                    </div>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/#kontakt"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-brand-icon-gradient px-5 py-2 text-xs font-semibold tracking-wide text-white shadow-sm transition-all hover:opacity-95"
+            >
+              <span>Kontakt</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
 
-                    {/* Desktop Call to Action & Cart */}
-                    <div className="hidden md:flex items-center gap-6">
-                        <Link href="/cart" className="relative group p-2 flex items-center justify-center">
-                            <ShoppingCart className="w-7 h-7 text-slate-800 transition-all duration-300 group-hover:stroke-[var(--hover-color)]" style={{ '--hover-color': 'url(#cyan-gradient)' } as any} />
-                            {/* SVG Gradient definition for the icon hover */}
-                            <svg width="0" height="0" className="absolute">
-                                <linearGradient id="cyan-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                                    <stop stopColor="#3a6297" offset="0%" />
-                                    <stop stopColor="#329ebf" offset="100%" />
-                                </linearGradient>
-                            </svg>
+            <button
+              type="button"
+              onClick={() =>
+                setOpenOnPath((prev) => (prev === pathname ? null : pathname))
+              }
+              aria-label="Menü öffnen oder schließen"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#253c59]/12 bg-white text-[#253c59] md:hidden cursor-pointer"
+            >
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
+      </header>
 
-                            {itemCount > 0 && (
-                                <span className="absolute top-0 right-0 bg-[#329ebf] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center shadow-lg border border-white">
-                                    {itemCount}
-                                </span>
-                            )}
-                        </Link>
+      {/* Minimalist Light Mobile Menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#fbfcfd] px-6 pt-24 pb-10 md:hidden"
+          >
+            <div className="space-y-8">
+              <div className="flex flex-col divide-y divide-[#253c59]/10">
+                <Link
+                  href="/"
+                  onClick={() => setOpenOnPath(null)}
+                  className="py-4 text-xl font-semibold text-[#253c59]"
+                >
+                  Startseite
+                </Link>
+                <Link
+                  href="/#projekte"
+                  onClick={() => setOpenOnPath(null)}
+                  className="py-4 text-xl font-semibold text-[#253c59]"
+                >
+                  Projekte
+                </Link>
+                <Link
+                  href="/#ueber-uns"
+                  onClick={() => setOpenOnPath(null)}
+                  className="py-4 text-xl font-semibold text-[#253c59]"
+                >
+                  Christoph Schulte
+                </Link>
+              </div>
 
-                        <Link href={customer ? "/account" : "/account/login"} className="px-4 py-2 text-slate-800 text-base font-medium transition-all duration-300 flex items-center gap-2 group hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-[#3a6297] hover:to-[#329ebf]">
-                            <User className="w-5 h-5 text-slate-800 transition-all duration-300 group-hover:stroke-[url(#cyan-gradient)]" />
-                            <span>{customer ? "Mein Konto" : "Partner Login"}</span>
-                        </Link>
-                    </div>
-
-                    {/* Mobile Toggle */}
-                    <button
-                        onClick={() => setIsOpen(!isOpen)}
-                        className={cn(
-                            "relative z-50 md:hidden p-2 transition-colors",
-                            "text-slate-900"
-                        )}
-                        aria-label="Toggle Menu"
+              <div className="space-y-3">
+                <p className="font-mono text-[11px] tracking-widest text-[#3a6297] uppercase">
+                  Projektseiten
+                </p>
+                <div className="grid gap-2">
+                  {LAB_PROJECTS.map((project) => (
+                    <Link
+                      key={project.slug}
+                      href={`/projekte/${project.slug}`}
+                      onClick={() => setOpenOnPath(null)}
+                      className="flex items-center justify-between rounded-2xl border border-[#253c59]/10 bg-white px-4 py-3.5"
                     >
-                        {isOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
-                    </button>
+                      <div>
+                        <span className="font-mono text-[10px] text-[#329ebf]">
+                          {project.index}
+                        </span>
+                        <p className="text-sm font-semibold text-[#253c59]">
+                          {project.title}
+                        </p>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 text-[#3a6297]" />
+                    </Link>
+                  ))}
                 </div>
+              </div>
             </div>
 
-            {/* Mobile Menu Overlay */}
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-40 bg-[#3a6297] flex flex-col items-center justify-center p-8"
-                    >
-                        <motion.div
-                            className="flex flex-col items-center gap-10"
-                            initial="hidden"
-                            animate="visible"
-                            variants={{
-                                visible: {
-                                    transition: {
-                                        staggerChildren: 0.1,
-                                    }
-                                }
-                            }}
-                        >
-                            {navLinks.map((link) => (
-                                <motion.div
-                                    key={link.name}
-                                    variants={{
-                                        hidden: { opacity: 0, y: 20 },
-                                        visible: { opacity: 1, y: 0 }
-                                    }}
-                                >
-                                    <Link
-                                        href={link.href}
-                                        className={cn(
-                                            "text-4xl font-bold transition-colors",
-                                            pathname === link.href ? "text-[#329ebf]" : "text-white/90 hover:text-white"
-                                        )}
-                                        onClick={() => setIsOpen(false)}
-                                    >
-                                        {link.name}
-                                    </Link>
-                                </motion.div>
-                            ))}
+            <Link
+              href="/#kontakt"
+              onClick={() => setOpenOnPath(null)}
+              className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-brand-icon-gradient py-3.5 text-sm font-semibold text-white"
+            >
+              Kontakt aufnehmen <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-                            <motion.div
-                                variants={{
-                                    hidden: { opacity: 0, y: 20 },
-                                    visible: { opacity: 1, y: 0 }
-                                }}
-                                className="mt-8"
-                            >
-                                <Link
-                                    href={customer ? "/account" : "/account/login"}
-                                    onClick={() => setIsOpen(false)}
-                                    className="px-12 py-4 rounded-xl border-2 border-white/30 text-white text-xl font-bold inline-block"
-                                >
-                                    {customer ? "Mein Konto" : "Partner Login"}
-                                </Link>
-                            </motion.div>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            {/* Scroll to Top Button */}
-            <AnimatePresence>
-                {showScrollTop && (
-                    <motion.button
-                        initial={{ opacity: 0, scale: 0.5, y: 20 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.5, y: 20 }}
-                        onClick={scrollToTop}
-                        className="fixed bottom-10 right-10 z-[60] p-4 bg-white shadow-2xl rounded-full border border-slate-100 text-[#329ebf] hover:bg-[#329ebf] hover:text-white transition-all group"
-                        aria-label="Scroll to top"
-                    >
-                        <ArrowUp className="w-6 h-6 group-hover:-translate-y-1 transition-transform" />
-                    </motion.button>
-                )}
-            </AnimatePresence>
-        </motion.nav>
-    );
+      <AnimatePresence>
+        {showTop && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Nach oben scrollen"
+            className="fixed right-6 bottom-6 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-[#253c59]/12 bg-white text-[#253c59] shadow-sm transition hover:border-[#329ebf] hover:text-[#329ebf] cursor-pointer"
+          >
+            <ArrowUp className="h-4 w-4" />
+          </motion.button>
+        )}
+      </AnimatePresence>
+    </>
+  );
 }
