@@ -5,5 +5,15 @@
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "fittinglab.pro",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.fittinglab.pro",
+      "custom_domain": true
+    }
+  ]
 }
